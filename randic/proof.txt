@@ -1,0 +1,217 @@
+The sharp uniform and asymptotic Randić matching bounds
+
+For a finite simple graph G, write ν(G) for its matching number and set
+
+    R(G) = Σ_{uv ∈ E(G)} 1/√(d(u)d(v)).
+
+Akbari et al. ask for an absolute c > 0 such that R(G) ≥ c ν(G)^(2/3).
+They suggest c = 1 and ask about the best constant for each matching
+number. The Left to Solve proof by vjdad4m gives c = 2^(-1/3).
+
+For all finite simple graphs, R(G) ≥ ν(G)^(2/3), with equality on K₂.
+If c_k = inf { R(G)/k^(2/3) : ν(G) = k }, then
+
+    lim_{k → ∞} c_k = 3/∛2 = 2.381101577… .
+
+For bipartite graphs the corresponding limit is 3.
+
+The accompanying Lean file checks the uniform bound and the explicit
+estimate R(G) ≥ (3/2)k^(2/3) − (3/4)k^(1/3). The two limiting
+constants are proved below.
+
+Two edge-sum estimates
+
+Write m = |E(G)| and g(uv) = √(d(u)d(v)). For every set S of edges,
+Cauchy–Schwarz, applied twice, gives
+
+    Σ_{e ∈ S} 1/g(e) ≥ |S|^(3/2) / √(Σ_{e ∈ S} g(e)^2)
+
+when S is nonempty. Indeed, (Σ 1/g)(Σ g) ≥ |S|² and
+(Σ g)² ≤ |S| Σ g². On all edges, Σ g² ≤ (Σ_v d(v))²/2 = 2m²,
+by summing the degree products over all unordered pairs of distinct
+vertices. In particular R(G) ≥ √(m/2) and m ≤ 2R(G)².
+
+For a matching M whose endpoints all lie in a vertex set A, let
+D_A = Σ_{v ∈ A} d(v). The AM–GM inequality and disjointness of the
+endpoints give Σ_{e ∈ M} g(e) ≤ D_A/2. Thus Cauchy–Schwarz yields
+
+    Σ_{e ∈ M} 1/g(e) ≥ 2|M|²/D_A
+
+whenever M is nonempty.
+
+The uniform bound
+
+Take a maximum matching M of size k. Let R_M and R_rest be the weight
+sums on M and on E(G) \ M. The two estimates give
+
+    m R_M ≥ k²,    m R_rest ≥ (m−k)^(3/2)/√2.
+
+They also hold when the corresponding sum is empty. For z = √((m−k)/2)
+and p ≥ 0, the identity
+
+    2z³ − 2pz² + (8/27)p³ = 2(z−2p/3)²(z+p/3) ≥ 0
+
+shows that mR(G) ≥ k² + p(m−k) − (8/27)p³. Thus, for m > 0, it
+suffices for R(G) ≥ p to have kp + (8/27)p³ ≤ k².
+
+For k ≥ 3 take p = k^(2/3). The condition follows from
+k^(-1/3) ≤ 19/27. The choice p = (3/2)k^(2/3) − (3/4)k^(1/3)
+works for every k ≥ 1, since substitution leaves
+k² − kp − (8/27)p³ = k/8.
+
+If uv is an edge, the edges incident to u or v number d(u)+d(v)−1.
+Consequently g(uv) ≤ (m+1)/2 and R(G) ≥ 2m/(m+1). This settles
+k = 1, as well as k = 2 when m ≥ 4, since 8/5 > 2^(2/3).
+When k = m = 2 the graph has two disjoint edges of weight 1.
+When k = 2 and m = 3, the matching contributes at least 4/3 and
+the last edge contributes at least 1/2, giving R(G) ≥ 11/6.
+The case k = 0 is immediate. A single edge shows sharpness at c = 1.
+
+The limiting constant
+
+We prove a lower bound uniform over all graphs of matching number k as
+k tends to infinity. We may assume R(G) ≤ 3k^(2/3), since 3 exceeds
+the target constant. Then m ≤ 18k^(4/3) by the first edge-sum estimate.
+
+Let J = ⌊√(log k)⌋ and q = k^(1/(12J)) for sufficiently large k.
+Divide the degree interval (k^(5/12), k^(1/2)] into J bands with
+successive endpoints in ratio q. At least one band (L,U] accounts
+for degree sum at most 2m/J. Fix this band and let
+
+    H = k^(4/3)/√(LU),
+    A = {v : d(v) ≤ L},     T = {v : d(v) ≥ H}.
+
+Here H > U. Write a for the number of edges between A and T and
+D_A, D_T for the respective degree sums. We show that both sums are
+a + o(k^(4/3)), uniformly in G.
+
+An edge touching A whose other endpoint lies outside T has weight at
+least 1/√(LH). There are at most R(G)√(LH) such edges. They contribute
+at most twice this amount to D_A − a. Since LH = k^(4/3)/√q, this is
+O(k^(4/3)q^(-1/4)).
+
+The incidences from T to the band (L,U] number at most 2m/J. The
+remaining incidences from T outside A number at most |T|·|{v:d(v)>U}|,
+by simplicity. By the degree sum this product is at most (2m)²/(HU).
+Since HU = k^(4/3)√q, the latter is O(k^(4/3)q^(-1/2)). Both J and q
+tend to infinity, so the two degree-sum claims follow.
+
+At most 2m/L = O(k^(11/12)) vertices lie outside A. Consequently a
+maximum matching contains k_A = k − o(k) edges with both endpoints
+in A. The matching estimate gives R(G) ≥ 2k_A²/D_A, so under
+R(G) ≤ 3k^(2/3) we have D_A = Ω(k^(4/3)). Together with m = O(k^(4/3))
+and D_A = a + o(k^(4/3)), this shows a = Θ(k^(4/3)).
+
+The sum of g(e)² on edges between A and T is at most D_A D_T, by
+summing over every possible pair in A × T. Those edges are disjoint
+from the k_A matching edges. The two estimates therefore give
+
+    R(G) ≥ 2k_A²/D_A + a^(3/2)/√(D_A D_T).
+
+Set x = a/k^(4/3). It is bounded above and away from zero. Dividing
+by k^(2/3) and substituting the degree-sum estimates gives
+
+    R(G)/k^(2/3) ≥ 2/x + √x − o(1) ≥ 3/∛2 − o(1).
+
+The last inequality is AM–GM on 2/x, √x/2 and √x/2. All error
+estimates used only k and the fixed bound R(G) ≤ 3k^(2/3).
+
+For the upper bound, use the generalized windmill of Akbari et al.
+Take K_{2(k−r), 2r+1} and add a perfect matching in the larger part,
+with r = ⌊(k/4)^(1/3)⌋. For large k, match 2r of the smaller part
+to the endpoints of r of the added pairs and use the remaining
+added pairs. This gives k edges on 2k+1 vertices, so ν(G) = k.
+The respective degree values are 2r+2 and 2(k−r). Direct summation
+gives
+
+    R(G) = (k−r)/(2r+2) + (2r+1)√(2(k−r)/(2r+2)).
+
+Dividing by k^(2/3) gives 2^(-1/3) + 2^(2/3) + o(1) = 3/∛2 + o(1).
+This supplies the matching upper bound for c_k.
+
+The bipartite limiting constant
+
+Let V₀ and V₁ be the two sides of a bipartite graph. The same degree
+division applies under the assumption R(G) ≤ 3k^(2/3). Write A_i and
+T_i for the intersections of A and T with V_i. Let a_i count edges
+from A_i to T_{1−i}, and let D_{A_i} and D_{T_i} be the degree sums.
+The incidence estimates already proved give, for i = 0, 1,
+
+    D_{A_i} = a_i + o(k^(4/3)),    D_{T_{1−i}} = a_i + o(k^(4/3)).
+
+Each nonnegative deficit is at most the corresponding total deficit
+D_A − a or D_T − a. Each of the k_A matching edges meets both A₀
+and A₁. Cauchy–Schwarz on their geometric means gives
+Σ_{e ∈ M_A} g(e) ≤ √(D_{A₀}D_{A₁}). Thus
+
+    R(G) ≥ k_A²/√(D_{A₀}D_{A₁})
+           + Σ_{i=0,1} a_i^(3/2)/√(D_{A_i}D_{T_{1−i}}),
+
+where an empty edge class contributes zero. As the two degree sums
+on A are O(k^(4/3)), the first term forces each of them to be
+Ω(k^(4/3)). Hence x_i = a_i/k^(4/3) is bounded above and away from
+zero. Dividing through by k^(2/3) gives
+
+    R(G)/k^(2/3) ≥ 1/√(x₀x₁) + √x₀ + √x₁ − o(1) ≥ 3 − o(1).
+
+The last inequality is again AM–GM.
+
+For the upper bound, put k vertices on each side and choose t =
+⌊k^(1/3)⌋ of them on each side. Join every chosen vertex to every
+unchosen vertex on the opposite side, then add a matching between
+the two chosen sets and a matching between the two unchosen sets.
+Together the two matchings show ν(G) = k. The Randić index is
+
+    (k−t)/(t+1) + t/(k−t+1) + 2t(k−t)/√((t+1)(k−t+1)).
+
+The first and third terms are asymptotic to k^(2/3) and 2k^(2/3),
+respectively, while the second is o(k^(2/3)).
+
+Application to the layer reduction of Erdős problem 86
+
+Fix two square-free layers and identify their vertex sets. Let C be
+the graph of common horizontal edges and N the size of one layer.
+Crossing edges can be included precisely on an independent set of C.
+By König's theorem the maximum number of crossings is N − ν(C).
+
+The uniform Randić inequality gives ν(C) ≤ R(C)^(3/2), hence a
+sufficient condition for finding many crossings. In a cube cut whose
+common subgraph has positive cube-edge density, R(C) is of order N.
+Each edge has weight at least the reciprocal of the layer dimension,
+and AM–GM gives R(C) ≤ N/2. The Randić bound
+on ν(C) is then of order N^(3/2), whereas ν(C) ≤ N/2. The bipartite
+limiting constant leaves the same exponent gap.
+
+For an upper bound on crossings, the Liu–Nan–O–Zheng theorem gives
+R(C) ≤ √(ν(C)(N₊−ν(C))), where N₊ counts nonisolated vertices of C.
+It certifies ν(C) ≥ (N₊−√(N₊²−4R(C)²))/2. The existing fractional
+matching certificate Σ_{uv∈E(C)} min(1/d(u),1/d(v)) is at least as
+strong. To see this, put x_u = 1/√d(u) on nonisolated vertices.
+The certificate equals (N₊−Σ |x_u²−x_v²|)/2, with sums over edges,
+and Cauchy–Schwarz gives
+
+    Σ |x_u²−x_v²| ≤ √((N₊−2R(C))(N₊+2R(C))).
+
+On the highest-coordinate cut of the 3,324-edge Q₁₀ certificate,
+N = N₊ = 512 and R(C) ≈ 253.847852. The uniform Randić bound
+gives ν(C) ≤ 4044. The Liu–Nan–O–Zheng lower bound gives ν(C) ≥ 223
+after rounding and the fractional matching gives ν(C) ≥ 232.
+An integral matching and a vertex cover of size 252 certify
+ν(C) = 252, yielding exactly 260 possible crossings. The uniform
+Randić upper bound was vacuous on all 21 coordinate cuts of the
+Q₁₀ and Q₁₁ witnesses. The asymptotic upper-density question remains open.
+
+Sources
+
+Akbari et al., Lower bounds for the Randić index in terms of matching
+number, Section 5. https://arxiv.org/html/2402.12884v2#S5
+
+vjdad4m, proof of the existential-constant form of Conjecture 9.
+https://github.com/lefttosolve2/open-math-agents/pull/37560
+
+Erdős problem 86 and its layer reduction.
+https://lefttosolve.com/p/Erdos86.erdos_86
+
+Liu, Nan, O and Zheng, A sharp Randić bound for König–Egerváry graphs
+and a conjecture of Aouchiche, Hansen, and Zheng.
+https://arxiv.org/abs/2607.23918
